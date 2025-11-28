@@ -24,6 +24,26 @@ This repo performs various operations on video and audio files, including:
 
 The main file of this repo is [runtools.py](https://github.com/ookgezellig/videotools/blob/main/runtools.py). In this file, (un)comment the functions you want execute.
 
+## Single Video Transcription
+For quick, standalone transcription of individual videos, use [transcribe_single_video.py](https://github.com/ookgezellig/videotools/blob/main/transcribe_single_video.py). This script provides:
+
+- **Zero-cost local processing**: Uses FFmpeg + Whisper locally (no API calls required)
+- **High-quality output**: Employs the Whisper large-v2 model for accurate transcription
+- **Simple workflow**: Extract audio → Transcribe → Save as plain text
+
+### When to use this script
+- Quick transcription of a single video without running the full pipeline
+- Testing transcription quality before processing larger batches
+- Transcribing videos where the speaker has an accent (supports language forcing)
+
+### Configuration
+Before running, modify these variables at the top of the script:
+- `FFMPEG_PATH`: Path to your FFmpeg executable
+- `WHISPER_MODEL_PATH`: Directory for Whisper model cache
+- `INPUT_DIR` / `OUTPUT_DIR`: Source and destination folders
+- `TEST_VIDEO`: Filename of the video to transcribe
+- `LANG`: Language code (e.g., "en" for English, "nl" for Dutch)
+
 ## Requirements
 - FFmpeg for video/audio processing. It must be installed on your machine and added to the PATH variable
 - OpenAI API (Whisper and ChatGPT models) for transcription and transcript correction.
@@ -39,6 +59,6 @@ Using this toolkit, an mp4-video has been converted into the following products:
 * [How to create high-quality offline video transcriptions and subtitles using Whisper and Python](https://ookgezellig.github.io/videotools/stories/How%20to%20create%20high-quality%20offline%20video%20transcriptions%20and%20subtitles%20using%20Whisper%20and%20Python.html) and [same article on Zenodo](https://doi.org/10.5281/zenodo.14047913), 6 November 2024
 
 ## Info
-* Latest update: 6 November 2024
-* Author: Olaf Janssen (ookgezellig) - Supported by ChatGPT
+* Latest update: 28 November 2025
+* Author: Olaf Janssen (ookgezellig) - Supported by ChatGPT & Claude Code
 * License: Creative Commons CC0 - [http://creativecommons.org/publicdomain/zero/1.0](http://creativecommons.org/publicdomain/zero/1.0)
